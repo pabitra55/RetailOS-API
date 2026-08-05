@@ -1,0 +1,29 @@
+import jwt from "jsonwebtoken";
+import env from "../../config/env.js";
+import { token } from "morgan";
+
+
+export const generateAccessToken = (payload) => {
+    return jwt.sign(
+        payload,
+        env.JWT_SECRET,
+        {
+            expiresIn: "15m"
+        }
+    );
+};
+
+
+export const generateRefreshToken = (payload) => {
+    return jwt.sign(
+        payload,
+        env.JWT_REFRESH_SECRET,
+        {
+            expiresIn: '7d'
+        }
+    )
+};
+
+export const verifyToken = (token) => {
+    return jwt.verify(token, env.JWT_SECRET);
+}
